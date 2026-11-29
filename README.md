@@ -4,7 +4,7 @@
 
 O T3-Guard é um protótipo de bancada para verificar a integridade de medições em sistemas industriais críticos. O gateway autentica amostras de pressão, rejeita mensagens alteradas ou repetidas e expõe o resultado via Modbus TCP. Um votador 2oo3 em SystemVerilog, validado em simulação, sinaliza divergências e registra as transições da saída de disparo.
 
-No ensaio integrado, o gateway envia as rodadas aceitas ao RTL simulado no Icarus. O cliente Modbus lê o diagnóstico produzido pelo RTL junto com os contadores de rejeição. O [painel](docs/index.html) reproduz essa captura. O [vídeo](docs/video-integridade.mp4) mostra os resultados do ensaio integrado, as formas de onda do RTL no Cadence e a preparação da bancada com a DE0-CV.
+No ensaio integrado, o gateway envia as rodadas aceitas ao RTL simulado no Icarus. O cliente Modbus lê o diagnóstico produzido pelo RTL junto com os contadores de rejeição. O [painel](docs/index.html) reproduz essa captura. O [vídeo](docs/video-integridade.mp4) mostra os resultados do ensaio integrado, as formas de onda do RTL geradas no Icarus Verilog e a preparação da bancada com a DE0-CV.
 
 [Demo online](https://joaovitorclima.github.io/T3-Guard/) · [Pitch narrado](https://joaovitorclima.github.io/T3-Guard/video-pitch.mp4) · [Resultados da demonstração e piloto](DEMONSTRACAO.md) · [Bancada DE0-CV](fpga/README.md) · [Gateway Modbus](gateway/README.md)
 
@@ -60,9 +60,9 @@ python3 -m gateway.demo_integrada
 python3 gateway/modbus.py --replay docs/trace.csv
 ```
 
-Com o Xcelium no PATH, use `bash sim/run.sh xrun`. O testbench passou no Xcelium 24.09-s013 e no Icarus. Ele percorre os oito padrões binários do 2oo3 e checa exclusão por discrepância, invalidação de canais, 1oo2, histerese, watchdog e condições de rearme.
+O testbench roda no Icarus Verilog. Ele percorre os oito padrões binários do 2oo3 e checa exclusão por discrepância, invalidação de canais, 1oo2, histerese, watchdog e condições de rearme.
 
-Para gravar as formas de onda no Xcelium, execute `bash sim/run.sh xrun-waves` e copie o comando `simvision -waves -input ...` exibido no final. O script do visualizador carrega `a`, `b`, `c`, `discrep`, `bad`, `mode` e `trip` e ajusta o zoom para o intervalo completo.
+Para gravar as formas de onda, execute `bash sim/run.sh iverilog-waves`. O Icarus gera `build/t3-guard.vcd` com os sinais `a`, `b`, `c`, `discrep`, `bad`, `mode` e `trip`. Abra o VCD em um visualizador de formas de onda, como o GTKWave.
 
 ### Conferir os arquivos da demonstração
 

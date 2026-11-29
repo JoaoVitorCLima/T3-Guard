@@ -11,6 +11,12 @@ module tb;
     integer fd, pattern;
     vigia dut(.*);
     always #5 clk=~clk;
+    initial begin
+        if ($test$plusargs("waves")) begin
+            $dumpfile("t3-guard.vcd");
+            $dumpvars(1, tb);
+        end
+    end
     task automatic step(input integer x,y,z,v,s,r,expected_trip,expected_mode,expected_bad);
         @(negedge clk);
         a=x; b=y; c=z; valid=v; sample=s; rearm=r;
